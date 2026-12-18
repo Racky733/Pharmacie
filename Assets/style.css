@@ -1,0 +1,862 @@
+/* =========================================================
+   Thème "Vert et or" — Pharmacies de garde de Diamniadio
+   Idée : sobre et élégant, avec du contraste. Un vert très
+   profond, du blanc, et du doré pour attirer l'œil.
+   Accueil : une grande enseigne pleine largeur avec une croix
+   LED géante et un bandeau défilant, comme les vraies enseignes.
+   Espaces connectés : un menu vertical à gauche.
+   Bootstrap sert pour la grille ; ce fichier donne le style.
+   ========================================================= */
+
+/* 1. Les couleurs et polices, rangées dans des variables */
+:root {
+  --vert: #0f3b2c; /* vert profond : enseigne, menu, boutons */
+  --vert-2: #0a2a1f; /* encore plus foncé : survol, menu latéral */
+  --vert-3: #1d5a43; /* vert moyen : détails */
+  --dore: #e2b547; /* doré : ce qui doit attirer l'œil */
+  --pale: #cfe0d6; /* texte clair sur fond vert */
+  --fond: #ffffff; /* fond des pages : blanc pur, pour le contraste */
+  --fond-2: #f2f4f1; /* fond gris-vert très léger (zones secondaires) */
+  --encre: #0b1d15; /* texte */
+  --gris: #56655d; /* texte secondaire */
+  --trait: #dce3de; /* bordures */
+  --titre: "Bricolage Grotesque", system-ui, sans-serif;
+  --texte: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
+body {
+  background: var(--fond);
+  color: var(--encre);
+  font-family: var(--texte);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+h1,
+h2,
+h3,
+h4,
+h5 {
+  font-family: var(--titre);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--encre);
+}
+a {
+  color: var(--vert-3);
+  text-underline-offset: 3px;
+}
+
+/* 2. La croix de pharmacie, dessinée en CSS (2 barres croisées) */
+.croix {
+  --t: 64px;
+  position: relative;
+  display: inline-block;
+  width: var(--t);
+  height: var(--t);
+  flex-shrink: 0;
+}
+.croix::before,
+.croix::after {
+  content: "";
+  position: absolute;
+  background: var(--dore);
+  border-radius: 3px;
+}
+.croix::before {
+  top: 0;
+  left: 33.333%;
+  width: 33.334%;
+  height: 100%;
+} /* barre verticale */
+.croix::after {
+  left: 0;
+  top: 33.333%;
+  height: 33.334%;
+  width: 100%;
+} /* barre horizontale */
+
+/* Version LED : une grille de petits ronds, comme une vraie enseigne de pharmacie */
+.une .croix::before,
+.une .croix::after,
+.enseigne > .croix::before,
+.enseigne > .croix::after {
+  background: radial-gradient(circle, var(--dore) 0 40%, transparent 46%);
+  background-size: calc(var(--t) / 9) calc(var(--t) / 9); /* 9 x 9 LED */
+  border-radius: 0;
+}
+.croix.eteinte::before,
+.croix.eteinte::after {
+  background: radial-gradient(
+    circle,
+    var(--vert-3) 0 40%,
+    transparent 46%
+  ) !important;
+  background-size: calc(var(--t) / 9) calc(var(--t) / 9) !important;
+}
+
+/* Animation : la croix s'allume au chargement, comme un néon */
+@keyframes allumage {
+  0%,
+  20% {
+    opacity: 0.1;
+  }
+  30% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0.25;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+.croix.allume {
+  animation: allumage 1.4s ease-out both;
+}
+
+/* 3. Barre du haut (pages publiques) */
+.barre {
+  background: var(--vert);
+  padding: 0.9rem 0;
+}
+.barre .navbar-brand {
+  font-family: var(--titre);
+  font-weight: 800;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.barre .navbar-brand .croix {
+  --t: 22px;
+}
+.barre .nav-link {
+  color: var(--pale);
+  font-weight: 700;
+}
+.barre .nav-link:hover,
+.barre .nav-link:focus {
+  color: var(--dore);
+}
+.barre .navbar-toggler {
+  border-color: var(--pale);
+}
+.barre .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+/* 4. L'ENSEIGNE de l'accueil : pleine largeur, croix géante qui déborde à droite */
+.une {
+  background: var(--vert);
+  color: #fff;
+  overflow: hidden;
+}
+.une-dedans {
+  position: relative;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  padding-top: 3.5rem;
+  padding-bottom: 3.5rem;
+}
+.une-texte {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+.une .croix {
+  --t: 450px;
+  position: absolute;
+  right: -90px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.une .semaine {
+  color: var(--pale);
+  margin-bottom: 0.2rem;
+}
+.une .statut {
+  color: var(--dore);
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1.25rem;
+  margin-bottom: 0.3rem;
+}
+.une h1 {
+  color: #fff;
+  font-size: clamp(2.6rem, 7vw, 5.4rem);
+  line-height: 0.98;
+  font-weight: 800;
+  margin-bottom: 1.2rem;
+}
+.une .infos {
+  color: var(--pale);
+  font-size: 1.1rem;
+  margin-bottom: 1.8rem;
+}
+.une .infos b {
+  color: #fff;
+}
+.btn-appeler {
+  background: var(--dore);
+  color: var(--vert-2);
+  font-weight: 700;
+  font-size: 1.15rem;
+  border-radius: 10px;
+  padding: 0.85rem 1.7rem;
+  text-decoration: none;
+  display: inline-block;
+}
+.btn-appeler:hover {
+  background: #f0c75e;
+  color: var(--vert-2);
+}
+/* Sur téléphone : la croix passe derrière le texte, en plus discret */
+@media (max-width: 768px) {
+  .une-dedans {
+    min-height: 0;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .une .croix {
+    --t: 270px;
+    right: -120px;
+    top: 1rem;
+    transform: none;
+  }
+  .une .croix::before,
+  .une .croix::after {
+    opacity: 0.28;
+  } /* plus discrète derrière le texte */
+}
+
+/* 5. Le BANDEAU DÉFILANT doré sous l'enseigne */
+.bandeau {
+  background: var(--dore);
+  color: var(--vert-2);
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1.1rem;
+  padding: 0.7rem 0;
+}
+.defile {
+  display: inline-block;
+  animation: defiler 35s linear infinite;
+}
+@keyframes defiler {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+} /* -50% = une copie du texte */
+
+/* Respect des personnes qui ont demandé moins d'animations sur leur appareil */
+@media (prefers-reduced-motion: reduce) {
+  .croix.allume,
+  .defile {
+    animation: none;
+  }
+}
+
+/* 6. L'ANNUAIRE : colonne de gauche qui reste visible, liste à droite */
+.annuaire-zone {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 3rem;
+  padding-top: 3.5rem;
+  padding-bottom: 2rem;
+  align-items: start;
+}
+.annuaire-cote {
+  position: sticky;
+  top: 1.5rem;
+}
+.annuaire-cote h2 {
+  font-size: 2.1rem;
+  line-height: 1.05;
+}
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 1.2rem 0 1rem;
+}
+.annuaire {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  counter-reset: pharma;
+}
+.annuaire li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.1rem 1.5rem;
+  align-items: center;
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+.annuaire li:first-child {
+  padding-top: 0;
+}
+.annuaire .nom {
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+.annuaire .adresse {
+  color: var(--gris);
+  grid-column: 1;
+}
+.annuaire .tel {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  border: 2px solid var(--vert);
+  color: var(--vert);
+  border-radius: 10px;
+  padding: 0.45rem 0.9rem;
+}
+.annuaire .tel:hover {
+  background: var(--vert);
+  color: #fff;
+}
+/* La pharmacie de garde ressort : fond vert, étiquette dorée */
+.annuaire li.de-garde {
+  background: var(--vert);
+  border-radius: 14px;
+  padding: 1.4rem 1.4rem;
+  border: 0;
+  margin-bottom: 0.4rem;
+}
+.annuaire li.de-garde .nom {
+  color: #fff;
+}
+.annuaire li.de-garde .adresse {
+  color: var(--pale);
+}
+.annuaire li.de-garde .tel {
+  background: var(--dore);
+  border-color: var(--dore);
+  color: var(--vert-2);
+}
+.annuaire li.de-garde .nom::after {
+  content: "de garde";
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 0.7rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 6px;
+  vertical-align: middle;
+  background: var(--dore);
+  color: var(--vert-2);
+  font-family: var(--texte);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.annuaire li.vide {
+  color: var(--gris);
+  display: block;
+}
+@media (max-width: 900px) {
+  .annuaire-zone {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .annuaire-cote {
+    position: static;
+  }
+  .annuaire li {
+    grid-template-columns: 1fr;
+  }
+  .annuaire .tel {
+    grid-column: 1;
+    grid-row: auto;
+    justify-self: start;
+    margin-top: 0.5rem;
+  }
+}
+
+/* 7. ESPACES CONNECTÉS : menu vertical à gauche + contenu */
+.espace {
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  min-height: 100vh;
+}
+.cote {
+  background: var(--vert-2);
+  color: #fff;
+  padding: 2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+.cote .marque {
+  font-family: var(--titre);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.05;
+  color: #fff;
+  text-decoration: none;
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+.cote .marque .croix {
+  --t: 34px;
+}
+.cote .qui {
+  margin: 0;
+  padding: 0.9rem 1rem;
+  background: var(--vert);
+  border-radius: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.cote .qui span {
+  color: var(--dore);
+  font-weight: 400;
+  text-transform: capitalize;
+}
+.menu-cote {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.menu-cote a {
+  color: var(--pale);
+  text-decoration: none;
+  font-weight: 700;
+  padding: 0.7rem 1rem;
+  border-radius: 10px;
+  border-left: 4px solid transparent;
+}
+.menu-cote a:hover {
+  background: var(--vert);
+  color: #fff;
+}
+.menu-cote a.actif {
+  background: var(--vert);
+  color: #fff;
+  border-left-color: var(--dore);
+} /* page actuelle */
+.bas-cote {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.bas-cote a {
+  color: var(--pale);
+  font-size: 0.95rem;
+}
+.bas-cote a:hover {
+  color: var(--dore);
+}
+.contenu {
+  padding: 2.5rem clamp(1.2rem, 4vw, 3.5rem);
+  background: var(--fond-2);
+  min-width: 0;
+}
+.contenu > h3:first-child,
+.contenu h3 {
+  font-size: 2rem;
+}
+/* Sur téléphone, le menu latéral passe en haut */
+@media (max-width: 900px) {
+  .espace {
+    grid-template-columns: 1fr;
+  }
+  .cote {
+    position: static;
+    height: auto;
+    gap: 1rem;
+    padding: 1.2rem;
+  }
+  .menu-cote {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .menu-cote a {
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+    padding: 0.5rem 0.8rem;
+  }
+  .menu-cote a.actif {
+    border-bottom-color: var(--dore);
+  }
+  .bas-cote {
+    flex-direction: row;
+    gap: 1.2rem;
+  }
+}
+
+/* Petit panneau "de garde" dans les espaces */
+.enseigne {
+  background: var(--vert);
+  color: #fff;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+.enseigne.mini {
+  padding: 1.2rem 1.5rem;
+  margin-bottom: 1.8rem;
+  gap: 1.3rem;
+  border-left: 6px solid var(--dore);
+}
+.enseigne.mini .croix {
+  --t: 45px;
+}
+.enseigne.mini h4 {
+  margin: 0 0 0.15rem;
+  color: #fff;
+}
+.enseigne.mini p {
+  margin: 0;
+  color: var(--pale);
+}
+
+/* 8. On redessine les composants Bootstrap utilisés dans les autres pages */
+.btn {
+  border-radius: 10px;
+  font-weight: 700;
+  padding: 0.65rem 1.3rem;
+}
+.btn-success,
+.btn-primary {
+  background: var(--vert);
+  border: 2px solid var(--vert);
+  color: #fff;
+}
+.btn-success:hover,
+.btn-primary:hover,
+.btn-success:focus,
+.btn-primary:focus {
+  background: var(--vert-2);
+  border-color: var(--vert-2);
+  color: var(--dore);
+}
+.btn-outline-success {
+  color: var(--vert);
+  border: 2px solid var(--vert);
+  background: transparent;
+}
+.btn-outline-success:hover {
+  background: var(--vert);
+  border-color: var(--vert);
+  color: #fff;
+}
+.btn-sm {
+  padding: 0.4rem 0.9rem;
+  border-radius: 8px;
+}
+
+.form-control,
+.form-select {
+  border: 2px solid var(--trait);
+  border-radius: 10px;
+  padding: 0.7rem 0.95rem;
+  background-color: #fff;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--vert);
+  box-shadow: 0 0 0 3px rgba(226, 181, 71, 0.45);
+}
+:focus-visible {
+  outline: 3px solid var(--dore);
+  outline-offset: 2px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+}
+.card.card-body {
+  padding: 1.7rem;
+}
+.card.card-body > .btn {
+  align-self: flex-start;
+} /* bouton à sa taille, pas sur toute la largeur */
+
+.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+}
+.table-responsive {
+  background: #fff;
+  border: 1px solid var(--trait);
+  border-radius: 14px;
+  padding: 0.3rem 1.1rem;
+}
+.table th {
+  font-family: var(--titre);
+  color: var(--gris);
+  font-weight: 600;
+  border-bottom: 2px solid var(--vert);
+}
+.table td {
+  border-bottom: 1px solid var(--trait);
+  padding: 0.9rem 0.5rem;
+}
+.table tr:last-child td {
+  border-bottom: 0;
+}
+.table-danger td {
+  background: #fbe4df !important;
+  color: #8a2a1f;
+}
+.bg-white {
+  background: transparent !important;
+}
+
+.list-group {
+  gap: 0.7rem;
+}
+.list-group-item {
+  background: #fff;
+  border: 1px solid var(--trait) !important;
+  border-left: 6px solid var(--vert) !important;
+  border-radius: 12px !important;
+  padding: 1.2rem 1.4rem;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--encre);
+}
+.list-group-item-action:hover {
+  background: var(--vert);
+  color: #fff;
+  border-left-color: var(--dore) !important;
+}
+
+.alert {
+  border: 0;
+  border-radius: 10px;
+  font-weight: 700;
+  border-left: 6px solid;
+}
+.alert-success {
+  background: #dff1e5;
+  color: #14532d;
+}
+.alert-danger {
+  background: #fbe4df;
+  color: #8a2a1f;
+}
+.alert-warning {
+  background: #fcf1d3;
+  color: #6b4a00;
+}
+
+/* Les cases "stock par catégorie" */
+.row .card.text-center {
+  color: var(--encre);
+  border-top: 5px solid var(--vert);
+}
+.row .card.text-center .fs-4 {
+  font-family: var(--titre);
+  font-size: 2.6rem !important;
+  line-height: 1.05;
+  color: var(--vert);
+}
+.row .card.text-center:hover {
+  border-color: var(--dore);
+}
+.row .card.text-center.border-success {
+  background: var(--vert);
+  border-color: var(--dore) !important;
+}
+.row .card.text-center.border-success .fs-4 {
+  color: var(--dore) !important;
+}
+.row .card.text-center.border-success .text-muted {
+  color: #fff !important;
+}
+
+/* 9. Page de connexion */
+.acces {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  min-height: calc(100vh - 72px);
+  margin-bottom: -3rem;
+}
+.acces-enseigne {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  padding: 3.5rem;
+}
+.acces-enseigne .croix {
+  --t: 380px;
+  position: absolute;
+  right: -80px;
+  top: 3rem;
+  transform: none;
+}
+.acces-texte {
+  position: relative;
+  z-index: 1;
+  max-width: 460px;
+}
+.acces-texte h1 {
+  color: #fff;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.02;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+.acces-texte .statut {
+  color: var(--dore);
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin-bottom: 0.4rem;
+}
+.acces-texte .infos {
+  color: var(--pale);
+  font-size: 1.05rem;
+}
+.acces-garde {
+  margin: 1.8rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--vert-3);
+  color: var(--pale);
+}
+.acces-garde b {
+  color: var(--dore);
+}
+.acces-form {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1.5rem;
+  background: var(--fond);
+}
+.connexion {
+  width: 100%;
+  max-width: 400px;
+}
+.connexion h2 {
+  font-size: 2.2rem;
+  margin-bottom: 0.3rem;
+}
+.connexion .form-label {
+  font-weight: 700;
+  color: var(--encre);
+  margin-bottom: 0.35rem;
+}
+@media (max-width: 900px) {
+  .acces {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .acces-enseigne {
+    padding: 2.5rem 1.5rem;
+    min-height: 260px;
+  }
+  .acces-enseigne .croix {
+    --t: 220px;
+    right: -60px;
+    top: 1rem;
+  }
+  .acces-enseigne .croix::before,
+  .acces-enseigne .croix::after {
+    opacity: 0.3;
+  }
+}
+
+/* 10. Pied de page (pages publiques) */
+.pied {
+  background: var(--vert-2);
+  color: var(--pale);
+  text-align: center;
+  padding: 2rem 0;
+  margin-top: 3rem;
+}
+
+.ticket {
+  max-width: 420px;
+  background: #fff;
+  border: 1px dashed var(--gris);
+  border-radius: 8px;
+  padding: 1.5rem;
+  font-size: 0.95rem;
+}
+.ticket h4 {
+  text-align: center;
+  margin-bottom: 0.3rem;
+}
+.ticket > p {
+  text-align: center;
+  color: var(--gris);
+}
+.ticket .total {
+  font-family: var(--titre);
+  font-weight: 700;
+  font-size: 1.3rem;
+  text-align: right;
+  color: var(--encre);
+}
+@media print {
+  .cote,
+  .pas-imprime {
+    display: none !important;
+  }
+  .espace {
+    display: block;
+  }
+  .contenu {
+    padding: 0;
+  }
+  .ticket {
+    border: 0;
+    margin: 0 auto;
+  }
+}
+
+.recherche-med {
+  margin-top: 2rem;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--trait);
+}
+.recherche-med label {
+  display: block;
+  color: var(--gris);
+  font-size: 0.95rem;
+  margin-bottom: 0.4rem;
+}
+.annuaire li.titre-resultat {
+  display: block;
+  color: var(--gris);
+  padding-top: 0;
+}
+.annuaire li.titre-resultat a {
+  margin-left: 0.4rem;
+}
+
+.choix-pharmacie {
+  margin: -0.6rem 0 1.6rem;
+}
+.choix-pharmacie label {
+  display: block;
+  color: var(--pale);
+  font-size: 0.85rem;
+  margin-bottom: 0.3rem;
+}
+.choix-pharmacie .form-select {
+  background-color: var(--vert-2);
+  color: #fff;
+  border-color: var(--vert-3);
+}
